@@ -2,7 +2,7 @@
   "pluginName": "adapter-example",
   "displayName": "Adapter Example",
   "pluginType": "adapter",
-  "pluginContractVersion": "4.10.0",
+  "pluginContractVersion": "4.12.0",
   "hostApiVersion": "1.0.0",
   "capabilities": [
     "file-path",
@@ -20,6 +20,7 @@
       { "key": "dataSourcePath", "label": "Data file", "kind": "file" }
     ]
   },
+  "watchOptions": { "latestChapter": true },
   "filterSchema": {
     "entryStatus": {
       "type": "enum",

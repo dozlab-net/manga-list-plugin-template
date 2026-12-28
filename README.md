@@ -1,6 +1,6 @@
 # manga-list-plugin-template
 
-The starting point for a Manga List **tracker** plugin on contract **4.10.0**, built on
+The starting point for a Manga List **tracker** plugin on contract **4.12.0**, built on
 [`@manga-list/plugin-sdk`](https://github.com/dozlab-net/manga-list-plugin-sdk). The contract version is the SDK's
 version: its types and its conformance suite (`@manga-list/plugin-sdk/testing`) are what a plugin is checked against,
 and this template is their worked example.
@@ -55,6 +55,9 @@ one from the plugin's module.
    - `watchOptions.wholeHolding` (with `watch.list`): `true` only where the system's list is the source's whole
      holding, so an entry missing from it is missing from the source; a tracker's system list is the system account's
      reading list, not the catalogue, so a tracker declares `false`.
+   - `watchOptions.latestChapter` (with `watch.entry`): `true` only where the source says which chapter is the highest it
+     has released; `queryLive` then answers it, or `null` for a series it doesn't say it for. A count of chapters is not
+     one. Drop the field otherwise, and Manga List doesn't offer your plugin as a source for it.
    - `searchOptions.requiresCredential` and `retrieveOptions.requiresCredential`: whether the source needs a
      credential for those offers.
    - `credentialOptions.fields`: the fields the Credentials form shows and the credential your auth strategy
@@ -147,7 +150,7 @@ tests/fixtures/<id>-data.json           a small copy of the source, for the suit
    per declared offer; each reads the source once per call:
    - `enrich(view, ids)` and `summarizeEntries(view, ids)`: one answer per id through the SDK's `perEntry`, an unknown
      id failing alone with `not_found`;
-   - `queryLive(view, id)` for `watch.entry`;
+   - `queryLive(view, id)` for `watch.entry`, always from the source, never a cached copy;
    - `queryFilter(view, spec)` for `filterable`: the matching ids; the SDK answers `{ applicable, pluginEntryIds }`, and
      a filter naming no field of your `filterSchema` is not applicable;
    - `listEntries(view, filters, pagination)`, answering `{ entries, totalCount, page, pageSize }`, and
@@ -190,7 +193,7 @@ plugin's `pluginContractVersion`.
 ## The SDK dependency
 
 `@manga-list/plugin-sdk` is a devDependency pinned to the contract's tag
-(`git+https://github.com/dozlab-net/manga-list-plugin-sdk.git#v4.10.0`). A new contract version is a new tag: move the pin with it.
+(`git+https://github.com/dozlab-net/manga-list-plugin-sdk.git#v4.12.0`). A new contract version is a new tag: move the pin with it.
 
 ## Manual integration tests
 

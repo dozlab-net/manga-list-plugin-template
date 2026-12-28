@@ -42,6 +42,13 @@ test('summarizeEntries: the source\'s volatile state, never a link state', () =>
     assert.deepEqual(out.summary, { label: 'hiatus', status: 'hiatus', latestChapter: 4, lastUpdated: null });
 });
 
+test('queryLive: the latest chapter the source has released, null where it does not say', () => {
+    const live = (/** @type {any} */ s) => mapping.queryLive({ name: 'One', status: 'ongoing', ...s }, '1');
+    assert.deepEqual(validateResult('queryLive', live({ latestChapter: 10.5 }), { manifest: tracker.manifest }), []);
+    assert.equal(live({ latestChapter: 10.5 }).data.latestChapter, 10.5);
+    assert.equal(live({}).data.latestChapter, null);
+});
+
 test("search: each candidate carries its record without its identity, and the source's display part", () => {
     const { SERIES, THIN } = require('../fixtures/example-source.cjs');
     const out = mapping.search([SERIES, THIN]);

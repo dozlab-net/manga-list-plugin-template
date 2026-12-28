@@ -46,11 +46,11 @@ test('the adapter example passes the contract suite with 0 failures, the adapter
     }
 });
 
-test('the descriptor is the loader\'s shape, and the manifest is 4.10.0 with one access offer', () => {
+test('the descriptor is the loader\'s shape, and the manifest is 4.12.0 with one access offer', () => {
     assert.equal(descriptor.pluginName, 'adapter-example');
     assert.equal(typeof descriptor.WrapperClass, 'function');
     assert.equal(typeof descriptor.SettingsClass, 'function');
-    assert.equal(manifest.pluginContractVersion, '4.10.0');
+    assert.equal(manifest.pluginContractVersion, '4.12.0');
     assert.deepEqual(manifest.capabilities.filter((/** @type {string} */ c) => c === 'credential' || c === 'file-path'), ['file-path']);
 });
 
@@ -67,6 +67,7 @@ test('queryFilter matches on the schema field; queryLive and the summary carry n
     const live = await inst.queryLive('entry-1', ctx());
     assert.equal(live.status, 'ok');
     assert.ok(!('linkState' in live.data));
+    assert.equal(live.data.latestChapter, 42);
     assert.deepEqual(await inst.queryLive('nope', ctx()), { status: 'not_found' });
 });
 

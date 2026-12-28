@@ -26,6 +26,7 @@ function liveData(e) {
         statusLabel: e.status,
         fetchedAt: new Date().toISOString(),
         sections: [{ type: /** @type {const} */ ('stat-grid'), fields: [{ label: 'Latest chapter', value: e.latestChapter ?? '-' }] }],
+        latestChapter: typeof e.latestChapter === 'number' ? e.latestChapter : null,
     };
 }
 

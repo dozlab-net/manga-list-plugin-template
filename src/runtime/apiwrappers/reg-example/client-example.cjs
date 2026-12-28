@@ -152,7 +152,7 @@ function createClient({ settings }) {
                 }
                 return {};
             },
-            /** @param {string} id */
+            /** Always from the source, never a cached copy: it is the series as it is now. @param {string} id */
             async queryLive(id) {
                 return (await http.get(url('series', { id }), { endpoint: 'series' })).data;
             },

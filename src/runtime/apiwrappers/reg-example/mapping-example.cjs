@@ -97,12 +97,22 @@ function record(s) {
     });
 }
 
+/**
+ * The latest chapter: the highest chapter the source has released, or null where it doesn't say. A source that only
+ * counts its chapters doesn't say it: leave `watchOptions.latestChapter` out of the manifest and answer none.
+ * @param {any} s
+ * @returns {number | null}
+ */
+function latestChapter(s) {
+    return typeof s.latestChapter === 'number' ? s.latestChapter : null;
+}
+
 /** @param {any} s */
 function volatileSummary(s) {
     return {
         label: typeof s.status === 'string' ? s.status : null,
         status: typeof s.status === 'string' ? s.status : null,
-        latestChapter: typeof s.latestChapter === 'number' ? s.latestChapter : null,
+        latestChapter: latestChapter(s),
         lastUpdated: typeof s.updatedAt === 'string' ? s.updatedAt : null,
     };
 }
@@ -186,6 +196,7 @@ module.exports = {
             statusLabel: s.status,
             fetchedAt: new Date().toISOString(),
             sections: [{ type: 'stat-grid', fields: [{ label: 'Latest chapter', value: s.latestChapter ?? '—' }] }],
+            latestChapter: latestChapter(s),
         },
     }),
     /** @param {any} s */

@@ -1,6 +1,6 @@
 # reg-adapter-example
 
-An adapter on `@manga-list/plugin-sdk`, contract **4.10.0**: a plugin whose source is a local file the host grants it,
+An adapter on `@manga-list/plugin-sdk`, contract **4.12.0**: a plugin whose source is a local file the host grants it,
 built with the same `definePlugin` as the tracker example (`../reg-example/`). Copy this folder for a new adapter and
 rename `adapter-example` throughout; the steps are the repo README's *Make a new adapter*.
 
@@ -16,7 +16,7 @@ web/index.html                    the plugin's own workspace surface
 - **Access is `file-path`.** The manifest's `filePathOptions.fields` names the setting that holds the path; the host
   resolves it per call and sends it in `callContext.credential`. A binding reads `view.paths`; the SDK
   removes the path keys from `view.settings`, so the path is never read from settings.
-- **Offers:** `enrich`, `watch.entry`, `watch.summary`; an entry the source does not have is `not_found`, never a
+- **Offers:** `enrich`, `watch.entry` with the latest chapter (`watchOptions.latestChapter`), `watch.summary`; an entry the source does not have is `not_found`, never a
   link state.
 - **`filterable`:** `filterSchema` declares the Filters Panel fields; `queryFilter` returns the matching ids and the SDK
   answers `{ applicable, pluginEntryIds }`, a spec naming no schema field being not applicable.

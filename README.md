@@ -1,6 +1,6 @@
 # manga-list-plugin-template
 
-The starting point for a Manga List **tracker** plugin on contract **4.12.0**, built on
+The starting point for a Manga List **tracker** plugin on contract **4.13.0**, built on
 [`@manga-list/plugin-sdk`](https://github.com/dozlab-net/manga-list-plugin-sdk). The contract version is the SDK's
 version: its types and its conformance suite (`@manga-list/plugin-sdk/testing`) are what a plugin is checked against,
 and this template is their worked example.
@@ -56,8 +56,11 @@ one from the plugin's module.
      holding, so an entry missing from it is missing from the source; a tracker's system list is the system account's
      reading list, not the catalogue, so a tracker declares `false`.
    - `watchOptions.latestChapter` (with `watch.entry`): `true` only where the source says which chapter is the highest it
-     has released; `queryLive` then answers it, or `null` for a series it doesn't say it for. A count of chapters is not
-     one. Drop the field otherwise, and Manga List doesn't offer your plugin as a source for it.
+     has released, or how many chapters there are; `queryLive` then answers that number, or `null` for a series it doesn't
+     say it for. Drop the field otherwise, and Manga List doesn't offer your plugin as a source for it.
+   - `watchOptions.latestChapterKind` (with `latestChapter`): `count` where the number is how many chapters there are, which
+     Manga List words as a count; left out, or `release`, it is the highest chapter released. A source that keeps the number
+     between its own checks also answers `latestChapterAsOf`, when it last looked.
    - `searchOptions.requiresCredential` and `retrieveOptions.requiresCredential`: whether the source needs a
      credential for those offers.
    - `credentialOptions.fields`: the fields the Credentials form shows and the credential your auth strategy
@@ -193,7 +196,7 @@ plugin's `pluginContractVersion`.
 ## The SDK dependency
 
 `@manga-list/plugin-sdk` is a devDependency pinned to the contract's tag
-(`git+https://github.com/dozlab-net/manga-list-plugin-sdk.git#v4.12.0`). A new contract version is a new tag: move the pin with it.
+(`git+https://github.com/dozlab-net/manga-list-plugin-sdk.git#v4.13.0`). A new contract version is a new tag: move the pin with it.
 
 ## Manual integration tests
 

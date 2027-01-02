@@ -1,6 +1,6 @@
 # manga-list-plugin-template
 
-The starting point for a Manga List **tracker** plugin on contract **4.14.0**, built on
+The starting point for a Manga List **tracker** plugin on contract **4.15.0**, built on
 [`@manga-list/plugin-sdk`](https://github.com/dozlab-net/manga-list-plugin-sdk). The contract version is the SDK's
 version: its types and its conformance suite (`@manga-list/plugin-sdk/testing`) are what a plugin is checked against,
 and this template is their worked example.
@@ -61,8 +61,9 @@ one from the plugin's module.
    - `watchOptions.latestChapterKind` (with `latestChapter`): `count` where the number is how many chapters there are, which
      Manga List words as a count; left out, or `release`, it is the highest chapter released. A source that keeps the number
      between its own checks also answers `latestChapterAsOf`, when it last looked.
-   - `searchOptions.requiresCredential` and `retrieveOptions.requiresCredential`: whether the source needs a
-     credential for those offers.
+   - `searchOptions.requiresCredential`, `enrichOptions.requiresCredential` and `retrieveOptions.requiresCredential`:
+     whether the source needs a credential for those offers. `false` for the first two lets a title be found, linked and
+     filled before the user has any account there; read those with plain requests, never `authedRequest`.
    - `searchOptions.namesEntriesOf`: the plugins of other sources whose entries your source's records name (`mangaupdates`,
      say, where a record carries the series' MangaUpdates number). `searchOptions.findsEntriesOf`: those by whose
      identifier your source can look a series up, with no name. Leave each out where your source does neither.

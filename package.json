@@ -1,6 +1,6 @@
 {
   "name": "manga-list-plugin-template",
-  "version": "4.14.0",
+  "version": "4.15.0",
   "description": "Template for a manga-list plugin on @manga-list/plugin-sdk: a tracker (client, mapping, manifest) and an adapter example (source, mapping, manifest, surface).",
   "main": "src/runtime/apiwrappers/reg-example/plugin-example.cjs",
   "scripts": {

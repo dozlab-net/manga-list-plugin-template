@@ -2,7 +2,7 @@
   "pluginName": "example",
   "displayName": "Example Tracker",
   "pluginType": "tracker",
-  "pluginContractVersion": "4.14.0",
+  "pluginContractVersion": "4.15.0",
   "hostApiVersion": "1.0.0",
   "capabilities": [
     "credential",
@@ -52,6 +52,7 @@
   "watchOptions": { "wholeHolding": false, "latestChapter": true },
   "searchOptions": { "requiresCredential": false },
   "retrieveOptions": { "requiresCredential": false },
+  "enrichOptions": { "requiresCredential": false },
   "credentialOptions": {
     "fields": [
       { "key": "username", "label": "Username", "type": "text", "required": true, "description": "Your account name at the source." },

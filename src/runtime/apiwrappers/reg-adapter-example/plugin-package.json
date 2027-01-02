@@ -2,7 +2,7 @@
   "pluginName": "adapter-example",
   "displayName": "Adapter Example",
   "pluginType": "adapter",
-  "pluginContractVersion": "4.14.0",
+  "pluginContractVersion": "4.15.0",
   "hostApiVersion": "1.0.0",
   "capabilities": [
     "file-path",

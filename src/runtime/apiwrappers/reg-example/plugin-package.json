@@ -2,7 +2,7 @@
   "pluginName": "example",
   "displayName": "Example Tracker",
   "pluginType": "tracker",
-  "pluginContractVersion": "4.13.0",
+  "pluginContractVersion": "4.14.0",
   "hostApiVersion": "1.0.0",
   "capabilities": [
     "credential",

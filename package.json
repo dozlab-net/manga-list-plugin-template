@@ -1,6 +1,6 @@
 {
   "name": "manga-list-plugin-template",
-  "version": "4.13.0",
+  "version": "4.14.0",
   "description": "Template for a manga-list plugin on @manga-list/plugin-sdk: a tracker (client, mapping, manifest) and an adapter example (source, mapping, manifest, surface).",
   "main": "src/runtime/apiwrappers/reg-example/plugin-example.cjs",
   "scripts": {
@@ -22,7 +22,7 @@
     "jszip": "^3.10.1"
   },
   "devDependencies": {
-    "@manga-list/plugin-sdk": "git+https://github.com/dozlab-net/manga-list-plugin-sdk.git#v4.13.0",
+    "@manga-list/plugin-sdk": "git+https://github.com/dozlab-net/manga-list-plugin-sdk.git#v4.14.0",
     "@types/archiver": "^8.0.0",
     "@types/node": "^26.1.0",
     "typescript": "^6.0.3"

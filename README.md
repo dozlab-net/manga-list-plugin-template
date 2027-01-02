@@ -1,6 +1,6 @@
 # manga-list-plugin-template
 
-The starting point for a Manga List **tracker** plugin on contract **4.13.0**, built on
+The starting point for a Manga List **tracker** plugin on contract **4.14.0**, built on
 [`@manga-list/plugin-sdk`](https://github.com/dozlab-net/manga-list-plugin-sdk). The contract version is the SDK's
 version: its types and its conformance suite (`@manga-list/plugin-sdk/testing`) are what a plugin is checked against,
 and this template is their worked example.
@@ -63,6 +63,9 @@ one from the plugin's module.
      between its own checks also answers `latestChapterAsOf`, when it last looked.
    - `searchOptions.requiresCredential` and `retrieveOptions.requiresCredential`: whether the source needs a
      credential for those offers.
+   - `searchOptions.namesEntriesOf`: the plugins of other sources whose entries your source's records name (`mangaupdates`,
+     say, where a record carries the series' MangaUpdates number). `searchOptions.findsEntriesOf`: those by whose
+     identifier your source can look a series up, with no name. Leave each out where your source does neither.
    - `credentialOptions.fields`: the fields the Credentials form shows and the credential your auth strategy
      receives.
    - `iconPath`, and an `images/` folder beside the manifest, when the plugin has an icon: the host serves them
@@ -88,6 +91,12 @@ one from the plugin's module.
    `seriesStatus` may be `cancelled`. Every candidate is an entry your `lookup` and `enrich` resolve.
    With `options.allHits` (Tracker Search only), the client asks the source for every hit up to
    `resultCapOf(settings)`, its `search.resultCap` setting, and the mapping filters nothing.
+   From contract 4.14.0: a record that names entries at the sources in `namesEntriesOf` carries
+   `sameAs: [{ pluginName, pluginEntryId }]`, in `detail`, `lookup` and `enrich` alike, each identifier as that source's own
+   plugin writes it; absent where it names none. `search`'s options may carry `sameAs`, the entries the title is already
+   linked to (`linkedEntryIds(options, pluginName)`): answer a record that names one whatever else you filter, and where
+   you declare `findsEntriesOf`, look it up before you ask the name. They may carry `types`, the series types wanted
+   (`isTypeWanted(seriesType, options)`): a record of another type takes no place of a wanted one; answer it after them.
 5. **Settings**: keep the SDK-read keys (`connection.*`, `retry.*`, `rateLimit.*`, `resilience.circuitBreaker.*`,
    `api.endpoints.<name>.throttle`), add your client's (`api.baseUrl`, `api.endpoints.<name>.template`,
    `cache.ttl.*`, `search.*`, `search.resultCap` among them), keep `ui.label` and `ui.icon`. A credential is never a
